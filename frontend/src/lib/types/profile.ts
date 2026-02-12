@@ -3,6 +3,7 @@ export interface Profile {
   email: string;
   first_name?: string | null;
   last_name?: string | null;
+  phone?: string | null;
   user_type: string;
   created_at?: string | null;
   updated_at?: string | null;

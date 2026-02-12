@@ -59,7 +59,7 @@ const CreatePlanPanel: React.FC<CreatePlanPanelProps> = ({ isOpen, onClose }) =>
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
           backdrop-blur-2xl
           ${isDarkMode 
-            ? 'bg-[#050505]/95 border-l border-white/10' 
+            ? 'bg-surface-dark/95 border-l border-white/10' 
             : 'bg-white/95 border-l border-gray-200'
           }
         `}

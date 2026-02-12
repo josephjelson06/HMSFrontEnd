@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type { Invoice, InvoiceCreate, InvoiceListResponse, InvoiceUpdate } from "@/lib/types/invoices";
 
 export const adminInvoicesApi = {
@@ -10,18 +11,7 @@ export const adminInvoicesApi = {
     tenant_id?: string;
     date_from?: string;
     date_to?: string;
-  }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    if (params?.tenant_id) query.set("tenant_id", params.tenant_id);
-    if (params?.date_from) query.set("date_from", params.date_from);
-    if (params?.date_to) query.set("date_to", params.date_to);
-    const qs = query.toString();
-    return apiFetch<InvoiceListResponse>(`/admin/invoices${qs ? `?${qs}` : ""}`);
-  },
+  }) => apiFetch<InvoiceListResponse>(`/admin/invoices${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Invoice>(`/admin/invoices/${id}`),
   create: (payload: InvoiceCreate) =>
     apiFetch<Invoice>("/admin/invoices", { method: "POST", body: JSON.stringify(payload) }),

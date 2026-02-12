@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type { AuditLogListResponse, AuditLogRecord } from "@/lib/types/audit";
 
 export const hotelAuditApi = {
@@ -9,17 +10,6 @@ export const hotelAuditApi = {
     action?: string;
     date_from?: string;
     date_to?: string;
-  } = {}) => {
-    const searchParams = new URLSearchParams();
-    if (params.page) searchParams.set("page", String(params.page));
-    if (params.limit) searchParams.set("limit", String(params.limit));
-    if (params.user_id) searchParams.set("user_id", params.user_id);
-    if (params.action) searchParams.set("action", params.action);
-    if (params.date_from) searchParams.set("date_from", params.date_from);
-    if (params.date_to) searchParams.set("date_to", params.date_to);
-
-    const query = searchParams.toString();
-    return apiFetch<AuditLogListResponse>(`/hotel/audit?${query}`);
-  },
+  } = {}) => apiFetch<AuditLogListResponse>(`/hotel/audit${buildQueryString(params)}`),
   get: (id: string) => apiFetch<AuditLogRecord>(`/hotel/audit/${id}`)
 };

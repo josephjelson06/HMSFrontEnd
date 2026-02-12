@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface HelpdeskTicket {
   id: string;
   tenant_id?: string | null;
@@ -10,21 +12,15 @@ export interface HelpdeskTicket {
   priority: string;
   assigned_to?: string | null;
   assignee_email?: string | null;
+  category?: string | null;
+  linked_kiosk?: string | null;
+  sla_breached?: boolean | null;
   closed_at?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface HelpdeskListResponse {
-  items: HelpdeskTicket[];
-  pagination: PaginationMeta;
-}
+export type HelpdeskListResponse = PaginatedResponse<HelpdeskTicket>;
 
 export interface HelpdeskCreate {
   tenant_id?: string;
@@ -48,3 +44,6 @@ export interface HelpdeskUpdate {
   assigned_to?: string;
   closed_at?: string;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

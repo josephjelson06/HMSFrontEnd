@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface Guest {
   id: string;
   tenant_id: string;
@@ -7,7 +9,7 @@ export interface Guest {
   last_name: string;
   nationality?: string | null;
   passport_number?: string | null;
-  dob?: string | null; // Date of Birth
+  dob?: string | null;
 
   // Contact
   email?: string | null;
@@ -17,23 +19,23 @@ export interface Guest {
   // Stay Details
   booking_id?: string | null;
   room_number?: string | null;
-  status: string; // 'booked' | 'checked_in' | 'checked_out' | 'cancelled' | 'no_show'
+  status: string;
   check_in_at?: string | null;
   check_out_at?: string | null;
   actual_check_in?: string | null;
   actual_check_out?: string | null;
 
   // Financials
-  balance?: number; // e.g. -150.00 (Due)
+  balance?: number;
   room_rate?: number;
   total_charges?: number;
   total_paid?: number;
   payment_method_last4?: string | null;
-  currency?: string; // e.g. 'USD'
+  currency?: string;
 
   // Marketing
-  source?: string | null; // 'expedia', 'walk_in', etc.
-  loyalty_tier?: string | null; // 'gold', 'silver'
+  source?: string | null;
+  loyalty_tier?: string | null;
   marketing_opt_in?: boolean;
   kyc_status?: string | null;
 
@@ -44,16 +46,7 @@ export interface Guest {
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface GuestListResponse {
-  items: Guest[];
-  pagination: PaginationMeta;
-}
+export type GuestListResponse = PaginatedResponse<Guest>;
 
 export interface GuestCreate {
   first_name: string;
@@ -76,3 +69,6 @@ export interface GuestUpdate {
   check_out_at?: string;
   notes?: string;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

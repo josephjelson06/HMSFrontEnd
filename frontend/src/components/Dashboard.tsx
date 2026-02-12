@@ -222,7 +222,7 @@ const Dashboard: React.FC = () => {
             key={`${metric.title}-${index}`}
             title={metric.title}
             value={metric.value}
-            subtext={metric.hint}
+            subtext={metric.hint ?? ''}
             icon={metric.icon}
             state={metric.state}
             badge={metric.badge}

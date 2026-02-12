@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 /**
@@ -41,6 +41,9 @@ export interface UsePaginatedFetchReturn<T, TParams = Record<string, unknown>> {
 /**
  * A generic hook for paginated data fetching with search support.
  * Encapsulates common patterns: loading state, error handling, pagination.
+ *
+ * `setPage` explicitly triggers a refetch (not just a state update).
+ * `updateParams` resets to page 1 and refetches.
  */
 export function usePaginatedFetch<T, TParams = Record<string, unknown>>({
   fetchFn,
@@ -52,46 +55,75 @@ export function usePaginatedFetch<T, TParams = Record<string, unknown>>({
   const [items, setItems] = useState<T[]>([]);
   const [loading, setLoading] = useState(fetchOnMount);
   const [error, setError] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  const [page, setPageState] = useState(1);
   const [limit] = useState(defaultLimit);
   const [total, setTotal] = useState(0);
   const [params, setParams] = useState<Partial<TParams>>(defaultParams);
 
-  const refresh = useCallback(
-    async (overrideParams?: Partial<TParams>) => {
+  // Refs to avoid stale closures in fetchData
+  const paramsRef = useRef(params);
+  paramsRef.current = params;
+
+  const fetchData = useCallback(
+    async (targetPage: number, overrideParams?: Partial<TParams>) => {
       setLoading(true);
       setError(null);
       try {
         const mergedParams = {
-          ...params,
+          ...paramsRef.current,
           ...overrideParams,
-          page,
+          page: targetPage,
           limit
         } as TParams & { page: number; limit: number };
 
         const data = await fetchFn(mergedParams);
         setItems(data.items);
         setTotal(data.pagination.total);
+        setPageState(data.pagination.page);
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : `Failed to load ${entityName}`;
         setError(message);
+        toast.error(message);
       } finally {
         setLoading(false);
       }
     },
-    [fetchFn, params, page, limit, entityName]
+    [fetchFn, limit, entityName]
   );
 
-  const updateParams = useCallback((newParams: Partial<TParams>) => {
-    setParams((prev) => ({ ...prev, ...newParams }));
-    setPage(1); // Reset to first page when params change
-  }, []);
+  // setPage triggers a refetch — not just a state update
+  const setPage = useCallback(
+    (newPage: number) => {
+      void fetchData(newPage);
+    },
+    [fetchData]
+  );
 
+  // updateParams resets to page 1 and refetches with new params
+  const updateParams = useCallback(
+    (newParams: Partial<TParams>) => {
+      setParams((prev) => ({ ...prev, ...newParams }));
+      paramsRef.current = { ...paramsRef.current, ...newParams };
+      void fetchData(1, newParams);
+    },
+    [fetchData]
+  );
+
+  // refresh with current page and params
+  const refresh = useCallback(
+    async (overrideParams?: Partial<TParams>) => {
+      await fetchData(page, overrideParams);
+    },
+    [fetchData, page]
+  );
+
+  // Initial fetch on mount
   useEffect(() => {
     if (fetchOnMount) {
-      void refresh();
+      void fetchData(1);
     }
-  }, [refresh, fetchOnMount]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return {
     items,

@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type {
   Incident,
   IncidentCreate,
@@ -7,16 +8,8 @@ import type {
 } from "@/lib/types/incidents";
 
 export const hotelIncidentsApi = {
-  list: (params?: { page?: number; limit?: number; search?: string; status?: string; severity?: string }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    if (params?.severity) query.set("severity", params.severity);
-    const qs = query.toString();
-    return apiFetch<IncidentListResponse>(`/hotel/incidents${qs ? `?${qs}` : ""}`);
-  },
+  list: (params?: { page?: number; limit?: number; search?: string; status?: string; severity?: string }) =>
+    apiFetch<IncidentListResponse>(`/hotel/incidents${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Incident>(`/hotel/incidents/${id}`),
   create: (payload: IncidentCreate) =>
     apiFetch<Incident>("/hotel/incidents", { method: "POST", body: JSON.stringify(payload) }),

@@ -1,4 +1,6 @@
-﻿export interface Plan {
+﻿import type { PaginationMeta, PaginatedResponse } from './common';
+
+export interface Plan {
   id: string;
   name: string;
   code: string;
@@ -7,20 +9,15 @@
   currency: string;
   billing_interval: string;
   is_active: boolean;
+  room_limit?: number | null;
+  kiosk_limit?: number | null;
+  support_tier?: string | null;
+  subscribers_count?: number | null;
   created_at?: string | null;
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface PlanListResponse {
-  items: Plan[];
-  pagination: PaginationMeta;
-}
+export type PlanListResponse = PaginatedResponse<Plan>;
 
 export interface PlanCreate {
   name: string;
@@ -41,3 +38,6 @@ export interface PlanUpdate {
   billing_interval?: string;
   is_active?: boolean;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

@@ -6,6 +6,7 @@ import GlassCard from '@/components/ui/GlassCard';
 import { hotelProfileApi } from '@/lib/api/hotel/profile';
 import { authApi } from '@/lib/api/auth';
 import type { Profile } from '@/lib/types/profile';
+import { toUiDate } from '@/lib/adapters/formatters';
 import { useTheme } from '@/providers/ThemeProvider';
 
 const StaffProfile: React.FC = () => {

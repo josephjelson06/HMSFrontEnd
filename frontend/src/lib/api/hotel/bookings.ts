@@ -1,14 +1,10 @@
 import { apiFetch } from "@/lib/api/client";
-import type { Booking, BookingCreate, BookingUpdate } from "@/lib/types/bookings";
+import { buildQueryString } from "@/lib/utils/query";
+import type { Booking, BookingCreate, BookingListResponse, BookingUpdate } from "@/lib/types/bookings";
 
 export const hotelBookingsApi = {
-  list: (params?: { search?: string; status?: string }) => {
-    const query = new URLSearchParams();
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    const qs = query.toString();
-    return apiFetch<Booking[]>(`/hotel/bookings${qs ? `?${qs}` : ""}`);
-  },
+  list: (params?: { page?: number; limit?: number; search?: string; status?: string }) =>
+    apiFetch<BookingListResponse>(`/hotel/bookings${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Booking>(`/hotel/bookings/${id}`),
   create: (payload: BookingCreate) =>
     apiFetch<Booking>("/hotel/bookings", { method: "POST", body: JSON.stringify(payload) }),

@@ -279,7 +279,7 @@ const KioskDetail: React.FC<KioskDetailProps> = ({ kioskId, onBack }) => {
                 Download full log
               </button>
             </div>
-            <div className="flex-1 bg-[#0a0a0b] p-6 font-mono text-[11px] leading-relaxed overflow-y-auto custom-scrollbar">
+            <div className="flex-1 bg-surface-dark p-6 font-mono text-[11px] leading-relaxed overflow-y-auto custom-scrollbar">
               {logs.map((log, index) => (
                 <div key={index} className="mb-2 group flex gap-4">
                   <span className="opacity-30 shrink-0">{log.t}</span>

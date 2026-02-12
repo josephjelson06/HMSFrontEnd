@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface Kiosk {
   id: string;
   tenant_id: string;
@@ -9,20 +11,20 @@ export interface Kiosk {
   token_last4?: string | null;
   last_seen_at?: string | null;
   issued_token?: string | null;
+
+  // Hardware telemetry (used by adapters / kiosk cards)
+  signal?: number | null;
+  battery?: number | null;
+  paper?: number | null;
+  firmware?: string | null;
+  update_available?: boolean | null;
+  health_status?: string | null;
+
   created_at?: string | null;
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface KioskListResponse {
-  items: Kiosk[];
-  pagination: PaginationMeta;
-}
+export type KioskListResponse = PaginatedResponse<Kiosk>;
 
 export interface KioskCreate {
   tenant_id: string;
@@ -39,3 +41,6 @@ export interface KioskUpdate {
   device_id?: string;
   rotate_token?: boolean;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

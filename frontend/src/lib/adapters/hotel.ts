@@ -24,14 +24,14 @@ export function toGuestListItem(guest: Guest): GuestListItemViewModel {
   };
 }
 
-export function toRoomListItem(room: Room & Record<string, unknown>): RoomListItemViewModel {
+export function toRoomListItem(room: Room): RoomListItemViewModel {
   return {
     id: room.id,
-    building: String(room.building ?? "N/A"),
+    building: room.building ?? "N/A",
     roomNumber: room.number,
     roomType: room.room_type,
     status: toUiStatus(room.status),
-    guestName: String(room.guest_name ?? "N/A"),
+    guestName: room.guest_name ?? "N/A",
     rate: centsToInr(room.rate_cents ?? 0)
   };
 }

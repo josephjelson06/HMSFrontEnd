@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface Room {
   id: string;
   tenant_id: string;
@@ -10,20 +12,18 @@ export interface Room {
   rate_cents?: number | null;
   currency: string;
   description?: string | null;
+
+  // Occupancy snapshot (used by adapters)
+  housekeeper?: string | null;
+  guest_name?: string | null;
+  last_update?: string | null;
+  maintenance_note?: string | null;
+
   created_at?: string | null;
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface RoomListResponse {
-  items: Room[];
-  pagination: PaginationMeta;
-}
+export type RoomListResponse = PaginatedResponse<Room>;
 
 export interface RoomCreate {
   building?: string;
@@ -48,3 +48,6 @@ export interface RoomUpdate {
   currency?: string;
   description?: string;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

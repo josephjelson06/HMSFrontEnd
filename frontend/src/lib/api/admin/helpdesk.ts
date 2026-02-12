@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type {
   HelpdeskCreate,
   HelpdeskListResponse,
@@ -15,18 +16,7 @@ export const adminHelpdeskApi = {
     priority?: string;
     tenant_id?: string;
     assigned_to?: string;
-  }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    if (params?.priority) query.set("priority", params.priority);
-    if (params?.tenant_id) query.set("tenant_id", params.tenant_id);
-    if (params?.assigned_to) query.set("assigned_to", params.assigned_to);
-    const qs = query.toString();
-    return apiFetch<HelpdeskListResponse>(`/admin/helpdesk${qs ? `?${qs}` : ""}`);
-  },
+  }) => apiFetch<HelpdeskListResponse>(`/admin/helpdesk${buildQueryString(params)}`),
   get: (id: string) => apiFetch<HelpdeskTicket>(`/admin/helpdesk/${id}`),
   create: (payload: HelpdeskCreate) =>
     apiFetch<HelpdeskTicket>("/admin/helpdesk", { method: "POST", body: JSON.stringify(payload) }),

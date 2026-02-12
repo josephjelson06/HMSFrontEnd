@@ -77,7 +77,7 @@ const RoomDetailPanel: React.FC<RoomDetailPanelProps> = ({ isOpen, room, onClose
           transform transition-transform duration-500 cubic-bezier(0.16, 1, 0.3, 1) shadow-2xl
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
           backdrop-blur-2xl
-          ${isDarkMode ? 'bg-[#050505]/95 border-l border-white/10' : 'bg-white/95 border-l border-gray-200'}
+          ${isDarkMode ? 'bg-surface-dark/95 border-l border-white/10' : 'bg-white/95 border-l border-gray-200'}
         `}
       >
         <div className="h-full flex flex-col relative overflow-hidden">

@@ -78,7 +78,7 @@ const GlassDropdown: React.FC<GlassDropdownProps> = ({ trigger, items, align = '
           : "text-orange-600 hover:bg-orange-50";
       case 'selected':
       case 'highlight': 
-        return "bg-[#3b82f6] text-white shadow-lg shadow-blue-500/20";
+        return "bg-accent-blue text-white shadow-lg shadow-blue-500/20";
       case 'danger':
         return isDarkMode 
           ? "text-red-400 hover:bg-red-500/10 hover:text-red-300" 

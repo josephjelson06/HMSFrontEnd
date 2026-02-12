@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type { Kiosk, KioskCreate, KioskListResponse, KioskUpdate } from "@/lib/types/kiosks";
 
 export const adminKiosksApi = {
@@ -9,17 +10,7 @@ export const adminKiosksApi = {
     status?: string;
     tenant_id?: string;
     hotel?: string;
-  }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    if (params?.tenant_id) query.set("tenant_id", params.tenant_id);
-    if (params?.hotel) query.set("hotel", params.hotel);
-    const qs = query.toString();
-    return apiFetch<KioskListResponse>(`/admin/kiosks${qs ? `?${qs}` : ""}`);
-  },
+  }) => apiFetch<KioskListResponse>(`/admin/kiosks${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Kiosk>(`/admin/kiosks/${id}`),
   create: (payload: KioskCreate) =>
     apiFetch<Kiosk>("/admin/kiosks", { method: "POST", body: JSON.stringify(payload) }),

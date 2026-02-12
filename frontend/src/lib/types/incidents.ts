@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface Incident {
   id: string;
   tenant_id: string;
@@ -13,16 +15,7 @@ export interface Incident {
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface IncidentListResponse {
-  items: Incident[];
-  pagination: PaginationMeta;
-}
+export type IncidentListResponse = PaginatedResponse<Incident>;
 
 export interface IncidentCreate {
   title: string;
@@ -45,3 +38,6 @@ export interface IncidentUpdate {
   resolved_at?: string;
   reported_by?: string;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

@@ -228,7 +228,7 @@ const RateInventoryManager: React.FC = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-black/10 dark:bg-white/5">
-                  <th className="sticky left-0 z-30 bg-gray-100 dark:bg-[#1a1a1a] p-6 text-left border-r border-white/10 w-[260px]">
+                  <th className="sticky left-0 z-30 bg-gray-100 dark:bg-surface-dark-muted p-6 text-left border-r border-white/10 w-[260px]">
                     <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Room Categories (INR)</div>
                   </th>
                   {dates.map((date) => (
@@ -241,7 +241,7 @@ const RateInventoryManager: React.FC = () => {
               <tbody>
                 {matrix.room_types.map((roomType: RevenueRoomType) => (
                   <tr key={roomType.id} className="border-t border-white/5 group">
-                    <td className="sticky left-0 z-30 bg-gray-50 dark:bg-[#121212] p-6 border-r border-white/10 group-hover:bg-gray-100 dark:group-hover:bg-[#1a1a1a] transition-colors">
+                    <td className="sticky left-0 z-30 bg-gray-50 dark:bg-surface-dark-subtle p-6 border-r border-white/10 group-hover:bg-gray-100 dark:group-hover:bg-surface-dark-muted transition-colors">
                       <div className="flex flex-col">
                         <span className="text-sm font-black dark:text-white leading-tight mb-1">{roomType.name}</span>
                         <div className="flex items-center gap-2 text-[10px] font-bold text-gray-500 uppercase tracking-tight">

@@ -1,4 +1,4 @@
-import { useCallback, useState, useMemo } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { toast } from "sonner";
 
 /**
@@ -150,7 +150,7 @@ export function useCrudPage<
   );
 
   // Initial fetch
-  useMemo(() => {
+  useEffect(() => {
     void fetchData(1, "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

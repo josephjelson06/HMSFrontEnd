@@ -118,7 +118,7 @@ const PropertySettings: React.FC = () => {
   }: {
     tab: Tab;
     label: string;
-    icon: React.ComponentType<{ size?: number }>;
+    icon: React.ComponentType<{ size?: number; className?: string }>;
   }) => (
     <button
       onClick={() => setActiveTab(tab)}

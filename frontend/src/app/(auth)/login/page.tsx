@@ -38,7 +38,7 @@ export default function LoginPage() {
   return (
     <main
       className={`relative min-h-screen overflow-hidden transition-colors duration-500 ${
-        isDarkMode ? 'bg-[#040404] text-white' : 'bg-[#eceff4] text-[#111827]'
+        isDarkMode ? 'bg-login-dark text-white' : 'bg-login-light text-content-body'
       }`}
     >
       <div
@@ -83,7 +83,7 @@ export default function LoginPage() {
 
             <h1
               className={`mt-6 font-serif text-[3.15rem] leading-[0.9] tracking-tight sm:text-[3.5rem] ${
-                isDarkMode ? 'text-white' : 'text-[#0b132b]'
+                isDarkMode ? 'text-white' : 'text-content-heading'
               }`}
             >
               Welcome back
@@ -96,7 +96,7 @@ export default function LoginPage() {
               <div>
                 <label
                   className={`mb-2 block text-xs font-black uppercase tracking-[0.2em] ${
-                    isDarkMode ? 'text-white' : 'text-[#0f172a]'
+                    isDarkMode ? 'text-white' : 'text-content-label'
                   }`}
                 >
                   Email
@@ -119,7 +119,7 @@ export default function LoginPage() {
               <div>
                 <label
                   className={`mb-2 block text-xs font-black uppercase tracking-[0.2em] ${
-                    isDarkMode ? 'text-white' : 'text-[#0f172a]'
+                    isDarkMode ? 'text-white' : 'text-content-label'
                   }`}
                 >
                   Password
@@ -148,7 +148,7 @@ export default function LoginPage() {
                 disabled={isLoading}
                 className={`mt-1 w-full rounded-2xl px-5 py-3.5 text-[2rem] font-black tracking-tight transition disabled:cursor-not-allowed disabled:opacity-60 ${
                   isDarkMode
-                    ? 'bg-orange-500 text-[#111827] hover:bg-orange-400'
+                    ? 'bg-orange-500 text-content-body hover:bg-orange-400'
                     : 'bg-blue-600 text-black hover:bg-blue-500'
                 }`}
               >

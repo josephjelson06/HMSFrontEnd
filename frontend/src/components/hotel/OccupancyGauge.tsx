@@ -7,9 +7,10 @@ import { useTheme } from '@/providers/ThemeProvider';
 
 interface OccupancyGaugeProps {
   percentage: number;
+  className?: string;
 }
 
-const OccupancyGauge: React.FC<OccupancyGaugeProps> = ({ percentage }) => {
+const OccupancyGauge: React.FC<OccupancyGaugeProps> = ({ percentage, className }) => {
   const { isDarkMode } = useTheme();
   
   const data = [

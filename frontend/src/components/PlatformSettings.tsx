@@ -124,7 +124,7 @@ const PlatformSettings: React.FC = () => {
   }: {
     section: Section;
     label: string;
-    icon: React.ComponentType<{ size?: number }>;
+    icon: React.ComponentType<{ size?: number; className?: string }>;
   }) => (
     <button
       onClick={() => setActiveSection(section)}

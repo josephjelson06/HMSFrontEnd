@@ -189,7 +189,7 @@ const RoomManagement: React.FC = () => {
           </div>
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
-          <button className="flex-1 md:flex-none flex items-center justify-center gap-3 bg-[#f27e7e] text-white px-10 py-3.5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg">
+          <button className="flex-1 md:flex-none flex items-center justify-center gap-3 bg-accent-coral text-white px-10 py-3.5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg">
             Create Task
           </button>
         </div>

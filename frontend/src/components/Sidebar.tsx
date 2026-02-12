@@ -4,35 +4,16 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard,
-  Building2,
-  MonitorSmartphone,
-  FileText,
-  CreditCard,
-  Receipt,
-  BarChart3,
-  Users,
-  Shield,
-  LogOut,
   Zap,
-  ChevronLeft,
-  Settings,
-  ClipboardList,
-  DoorOpen,
-  History,
-  HelpCircle,
+  LogOut,
   ArrowRightLeft,
-  LifeBuoy,
-  TrendingUp,
-  Settings2,
-  ChevronRight,
+  ShieldCheck,
   PanelLeftClose,
   PanelLeft,
-  X,
-  LayoutList,
-  ShieldCheck
+  X
 } from 'lucide-react';
 import { useAuthContext } from '@/providers/AuthProvider';
+import { navSectionsByVariant, type NavItemConfig, type WorkspaceVariant } from '@/lib/ui/navigation';
 
 interface SidebarProps {
   currentRoute?: string;
@@ -53,11 +34,11 @@ const SidebarItem = ({
   active = false,
   collapsed = false
 }: {
-  icon: any,
-  label: string,
-  href: string,
-  active?: boolean,
-  collapsed?: boolean
+  icon: NavItemConfig['icon'];
+  label: string;
+  href: string;
+  active?: boolean;
+  collapsed?: boolean;
 }) => {
   return (
     <Link
@@ -85,9 +66,9 @@ const SidebarItem = ({
       )}
     </Link>
   );
-}
+};
 
-const SidebarSection = ({ title, children, collapsed = false }: { title: string, children?: React.ReactNode, collapsed?: boolean }) => (
+const SidebarSection = ({ title, children, collapsed = false }: { title: string; children?: React.ReactNode; collapsed?: boolean }) => (
   <div className={`mb-6 ${collapsed ? 'px-2' : ''}`}>
     {!collapsed ? (
       <h3 className="px-5 text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-4 opacity-70">
@@ -120,6 +101,10 @@ const Sidebar: React.FC<SidebarProps> = ({
     return pathname === href || pathname.startsWith(href + '/');
   };
 
+  // Pick the correct nav config based on workspace variant
+  const variant: WorkspaceVariant = isHotelMode ? 'hotel' : 'admin';
+  const sections = navSectionsByVariant[variant];
+
   return (
     <>
       <aside className={`
@@ -136,64 +121,28 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Zap size={24} fill="currentColor" />
             </div>
             {!isCollapsed && (
-              <span className="text-[22px] font-black text-[#1e293b] dark:text-white tracking-tight whitespace-nowrap animate-in fade-in slide-in-from-left-2 duration-300">
+              <span className="text-[22px] font-black text-content-body dark:text-white tracking-tight whitespace-nowrap animate-in fade-in slide-in-from-left-2 duration-300">
                 {isHotelMode ? 'HMS Hotel' : 'ATC Admin'}
               </span>
             )}
           </div>
 
-          {/* Navigation */}
+          {/* Navigation — driven by navigation.ts config */}
           <div className="flex-1">
-            {isHotelMode ? (
-              // HOTEL ADMIN NAVIGATION
-              <>
-                <SidebarSection title="Operations" collapsed={isCollapsed}>
-                  <SidebarItem icon={LayoutDashboard} label="Dashboard" href="/hotel/dashboard" active={isActive('/hotel/dashboard')} collapsed={isCollapsed} />
-                  <SidebarItem icon={Users} label="Guest Registry" href="/hotel/guests" active={isActive('/hotel/guests')} collapsed={isCollapsed} />
-                  <SidebarItem icon={DoorOpen} label="Room Management" href="/hotel/rooms" active={isActive('/hotel/rooms')} collapsed={isCollapsed} />
-                  <SidebarItem icon={TrendingUp} label="Revenue Control" href="/hotel/revenue" active={isActive('/hotel/revenue')} collapsed={isCollapsed} />
-                  <SidebarItem icon={ClipboardList} label="Incidents Record" href="/hotel/incidents" active={isActive('/hotel/incidents')} collapsed={isCollapsed} />
-                </SidebarSection>
-
-                <SidebarSection title="Management" collapsed={isCollapsed}>
-                  <SidebarItem icon={Users} label="Staff Registry" href="/hotel/staff" active={isActive('/hotel/staff')} collapsed={isCollapsed} />
-                  <SidebarItem icon={MonitorSmartphone} label="Kiosk Settings" href="/hotel/kiosk-settings" active={isActive('/hotel/kiosk-settings')} collapsed={isCollapsed} />
-                  <SidebarItem icon={CreditCard} label="Plan & Billing" href="/hotel/billing" active={isActive('/hotel/billing')} collapsed={isCollapsed} />
-                </SidebarSection>
-
-                <SidebarSection title="Insights" collapsed={isCollapsed}>
-                  <SidebarItem icon={HelpCircle} label="Help & Support" href="/hotel/help" active={isActive('/hotel/help')} collapsed={isCollapsed} />
-                  <SidebarItem icon={History} label="Audit Logs" href="/hotel/audit" active={isActive('/hotel/audit')} collapsed={isCollapsed} />
-                  <SidebarItem icon={BarChart3} label="Reports" href="/hotel/reports" active={isActive('/hotel/reports')} collapsed={isCollapsed} />
-                </SidebarSection>
-              </>
-            ) : (
-              // SUPER ADMIN NAVIGATION
-              <>
-                <SidebarSection title="Main" collapsed={isCollapsed}>
-                  <SidebarItem icon={LayoutDashboard} label="Dashboard" href="/dashboard" active={isActive('/dashboard')} collapsed={isCollapsed} />
-                  <SidebarItem icon={Building2} label="Hotels" href="/hotels" active={isActive('/hotels')} collapsed={isCollapsed} />
-                  <SidebarItem icon={MonitorSmartphone} label="Kiosk Fleet" href="/kiosks" active={isActive('/kiosks')} collapsed={isCollapsed} />
-                </SidebarSection>
-
-                <SidebarSection title="Finance" collapsed={isCollapsed}>
-                  <SidebarItem icon={FileText} label="Plans" href="/plans" active={isActive('/plans')} collapsed={isCollapsed} />
-                  <SidebarItem icon={CreditCard} label="Subscriptions" href="/subscriptions" active={isActive('/subscriptions')} collapsed={isCollapsed} />
-                  <SidebarItem icon={Receipt} label="Invoices" href="/invoices" active={isActive('/invoices')} collapsed={isCollapsed} />
-                  <SidebarItem icon={BarChart3} label="Reports" href="/reports" active={isActive('/reports')} collapsed={isCollapsed} />
-                </SidebarSection>
-
-                <SidebarSection title="Support" collapsed={isCollapsed}>
-                  <SidebarItem icon={LifeBuoy} label="Helpdesk" href="/helpdesk" active={isActive('/helpdesk')} collapsed={isCollapsed} />
-                </SidebarSection>
-
-                <SidebarSection title="Settings" collapsed={isCollapsed}>
-                  <SidebarItem icon={Shield} label="Users Management" href="/users" active={isActive('/users')} collapsed={isCollapsed} />
-                  <SidebarItem icon={History} label="Audit Logs" href="/audit-logs" active={isActive('/audit-logs')} collapsed={isCollapsed} />
-                  <SidebarItem icon={Settings} label="Platform Config" href="/settings" active={isActive('/settings')} collapsed={isCollapsed} />
-                </SidebarSection>
-              </>
-            )}
+            {sections.map((section) => (
+              <SidebarSection key={section.label} title={section.label} collapsed={isCollapsed}>
+                {section.items.map((item) => (
+                  <SidebarItem
+                    key={item.href}
+                    icon={item.icon}
+                    label={item.label}
+                    href={item.href}
+                    active={isActive(item.href)}
+                    collapsed={isCollapsed}
+                  />
+                ))}
+              </SidebarSection>
+            ))}
           </div>
 
           <div className={`mt-4 pt-6 border-t border-black/5 dark:border-white/10 space-y-2 ${isCollapsed ? 'px-0' : ''}`}>
@@ -229,7 +178,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <div className="hidden lg:flex p-4 border-t border-black/5 dark:border-white/10 items-center justify-center">
             <button
                 onClick={onToggleCollapse}
-                className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 text-gray-400 hover:text-[#1e293b] dark:hover:text-white hover:bg-black/10 transition-all duration-300"
+                className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 text-gray-400 hover:text-content-body dark:hover:text-white hover:bg-black/10 transition-all duration-300"
             >
                 {isCollapsed ? <PanelLeft size={20} /> : <PanelLeftClose size={20} />}
             </button>

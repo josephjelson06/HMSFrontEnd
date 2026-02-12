@@ -1,16 +1,10 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type { Room, RoomCreate, RoomListResponse, RoomUpdate } from "@/lib/types/rooms";
 
 export const hotelRoomsApi = {
-  list: (params?: { page?: number; limit?: number; search?: string; status?: string }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    const qs = query.toString();
-    return apiFetch<RoomListResponse>(`/hotel/rooms${qs ? `?${qs}` : ""}`);
-  },
+  list: (params?: { page?: number; limit?: number; search?: string; status?: string }) =>
+    apiFetch<RoomListResponse>(`/hotel/rooms${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Room>(`/hotel/rooms/${id}`),
   create: (payload: RoomCreate) =>
     apiFetch<Room>("/hotel/rooms", { method: "POST", body: JSON.stringify(payload) }),

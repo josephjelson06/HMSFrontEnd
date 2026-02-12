@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export interface HotelRole {
   id: string;
   name: string;
@@ -16,13 +18,25 @@ export interface HotelUser {
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
+export type HotelUserListResponse = PaginatedResponse<HotelUser>;
+
+export interface HotelUserCreate {
+  email: string;
+  password: string;
+  first_name?: string;
+  last_name?: string;
+  role_id: string;
+  is_active?: boolean;
 }
 
-export interface HotelUserListResponse {
-  items: HotelUser[];
-  pagination: PaginationMeta;
+export interface HotelUserUpdate {
+  email?: string;
+  password?: string;
+  first_name?: string;
+  last_name?: string;
+  role_id?: string;
+  is_active?: boolean;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

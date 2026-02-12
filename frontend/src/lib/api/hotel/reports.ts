@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type {
   ReportFilters,
   ReportDetail,
@@ -7,26 +8,17 @@ import type {
   ReportsListResponse
 } from "@/lib/types/reports";
 
-const buildQuery = (params: Record<string, string | undefined>) => {
-  const query = new URLSearchParams();
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) query.set(key, value);
-  });
-  const qs = query.toString();
-  return qs ? `?${qs}` : "";
-};
-
 export const hotelReportsApi = {
   list: (filters?: Pick<ReportFilters, "date_from" | "date_to">) =>
     apiFetch<ReportsListResponse>(
-      `/hotel/reports${buildQuery({
+      `/hotel/reports${buildQueryString({
         date_from: filters?.date_from,
         date_to: filters?.date_to
       })}`
     ),
   get: (code: string, filters?: ReportFilters) =>
     apiFetch<ReportDetail>(
-      `/hotel/reports/${code}${buildQuery({
+      `/hotel/reports/${code}${buildQueryString({
         date_from: filters?.date_from,
         date_to: filters?.date_to,
         status: filters?.status,

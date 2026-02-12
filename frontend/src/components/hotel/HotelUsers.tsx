@@ -173,7 +173,7 @@ const HotelUsers: React.FC<{ initialTab?: Tab }> = ({ initialTab = 'STAFF' }) =>
           <div className="flex gap-3 flex-wrap">
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="flex items-center gap-3 bg-[#f97316] text-white px-10 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-95 transition-all"
+              className="flex items-center gap-3 bg-accent-orange text-white px-10 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-95 transition-all"
             >
               <UserPlus size={20} strokeWidth={3} />
               Invite New Staff

@@ -254,8 +254,16 @@ export const stubStore = {
       tenant_id: null
     },
     permissions: ["*"],
-    tenant: null,
-    impersonation: null
+    tenant: null as { id: string; name: string; slug: string } | null,
+    impersonation: null as {
+      active: boolean;
+      tenant_id: string;
+      tenant_name: string;
+      session_id: string;
+      started_at: string;
+      admin_user_id: string;
+      target_user_id: string;
+    } | null
   },
   adminDashboard: {
     total_hotels: 47,

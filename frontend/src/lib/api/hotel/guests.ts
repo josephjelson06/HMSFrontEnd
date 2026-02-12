@@ -1,16 +1,10 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type { Guest, GuestCreate, GuestListResponse, GuestUpdate } from "@/lib/types/guests";
 
 export const hotelGuestsApi = {
-  list: (params?: { page?: number; limit?: number; search?: string; status?: string }) => {
-    const query = new URLSearchParams();
-    if (params?.page) query.set("page", params.page.toString());
-    if (params?.limit) query.set("limit", params.limit.toString());
-    if (params?.search) query.set("search", params.search);
-    if (params?.status) query.set("status", params.status);
-    const qs = query.toString();
-    return apiFetch<GuestListResponse>(`/hotel/guests${qs ? `?${qs}` : ""}`);
-  },
+  list: (params?: { page?: number; limit?: number; search?: string; status?: string }) =>
+    apiFetch<GuestListResponse>(`/hotel/guests${buildQueryString(params)}`),
   get: (id: string) => apiFetch<Guest>(`/hotel/guests/${id}`),
   create: (payload: GuestCreate) =>
     apiFetch<Guest>("/hotel/guests", { method: "POST", body: JSON.stringify(payload) }),

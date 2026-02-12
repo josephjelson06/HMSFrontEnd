@@ -1,3 +1,5 @@
+import type { PaginationMeta, PaginatedResponse } from './common';
+
 export type JsonValue = Record<string, unknown> | unknown[] | string | number | boolean | null;
 
 export interface Setting {
@@ -10,16 +12,7 @@ export interface Setting {
   updated_at?: string | null;
 }
 
-export interface PaginationMeta {
-  page: number;
-  limit: number;
-  total: number;
-}
-
-export interface SettingListResponse {
-  items: Setting[];
-  pagination: PaginationMeta;
-}
+export type SettingListResponse = PaginatedResponse<Setting>;
 
 export interface SettingCreate {
   key: string;
@@ -31,3 +24,6 @@ export interface SettingUpdate {
   value?: JsonValue;
   description?: string;
 }
+
+// Re-export for convenience
+export type { PaginationMeta };

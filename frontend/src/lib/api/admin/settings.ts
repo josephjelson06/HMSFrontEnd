@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api/client";
+import { buildQueryString } from "@/lib/utils/query";
 import type {
   Setting,
   SettingCreate,
@@ -7,13 +8,8 @@ import type {
 } from "@/lib/types/settings";
 
 export const adminSettingsApi = {
-  list: (page = 1, limit = 20, search?: string) => {
-    const query = new URLSearchParams();
-    query.set("page", String(page));
-    query.set("limit", String(limit));
-    if (search) query.set("search", search);
-    return apiFetch<SettingListResponse>(`/admin/settings?${query.toString()}`);
-  },
+  list: (page = 1, limit = 20, search?: string) =>
+    apiFetch<SettingListResponse>(`/admin/settings${buildQueryString({ page, limit, search })}`),
   get: (id: string) => apiFetch<Setting>(`/admin/settings/${id}`),
   create: (payload: SettingCreate) =>
     apiFetch<Setting>("/admin/settings", { method: "POST", body: JSON.stringify(payload) }),
