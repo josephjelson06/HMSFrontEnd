@@ -1,0 +1,1077 @@
+{
+  "generatedAt": "2026-02-12T06:13:07.338Z",
+  "baseUrl": "http://localhost:3000",
+  "loginValidation": {
+    "loginStatus": 200,
+    "loginBody": "{\"user\":{\"id\":\"af8c6207-d216-4e1c-948e-cdf57085ebe6\",\"email\":\"admin@example.com\",\"first_name\":\"Admin\",\"last_name\":\"Admin\",\"user_type\":\"platform\",\"tenant_id\":null,\"roles\":[\"SuperAdmin\"]},\"permissions\":[\"admin:*:*\"],\"tenant\":null,\"impersonation\":null,\"must_reset_password\":false}",
+    "meStatus": 200,
+    "meBody": "{\"user\":{\"id\":\"af8c6207-d216-4e1c-948e-cdf57085ebe6\",\"email\":\"admin@example.com\",\"first_name\":\"Admin\",\"last_name\":\"Admin\",\"user_type\":\"platform\",\"tenant_id\":null,\"roles\":[\"SuperAdmin\"]},\"permissions\":[\"admin:*:*\"],\"tenant\":null,\"impersonation\":null,\"must_reset_password\":false}",
+    "protectedStatus": 200,
+    "protectedBody": "{\"total_hotels\":4,\"active_hotels\":4,\"active_subscriptions\":3,\"open_helpdesk_tickets\":9,\"monthly_revenue_cents\":69700,\"outstanding_balance_cents\":139400,\"new_hotels_last_30_days\":4,\"recent_hotels\":[{\"id\":\"93d3809a-fd1b-4a3e-a764-799dc85ad9fa\",\"name\":\"Valid Hotel Name\",\"status\":\"active\",\"created_at\":\"2026-02-12T03:06:42.021658Z\"},{\"id\":\"c2c42fab-1a02-4b33-91bf-c3c0c4756a41\",\"name\":\"Grand Hotel\",\"status\":\"active\",\"created_at\":\"2026-02-12T02:34:33.005355Z\"},{\"id\":\"1f9a50ce-38ad-4a6a-8dcc-8f926a7b03c4\",\"name\":\"Seaside Resort\",\"status\":\"active\",\"created_at\":\"2026-02-12T02:34:33.005355Z\"},{\"id\":\"16b7d708-60b0-4fd8-acc9-10d1af6d3db6\",\"name\":\"Mountain Lodge\",\"status\":\"active\",\"created_at\":\"2026-02-12T02:34:33.005355Z\"}],\"onboarding_trend\":[{\"month\":\"2025-09\",\"count\":0},{\"month\":\"2025-10\",\"count\":0},{\"month\":\"2025-11\",\"count\":0},{\"month\":\"2025-12\",\"count\":0},{\"month\":\"2026-01\",\"count\":0},{\"month\":\"2026-02\",\"count\":4}],\"critical_alerts\":[{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-GRANDHOTEL-003\",\"tenant_id\":\"c2c42fab-1a02-4b33-91bf-c3c0c4756a41\",\"tenant_name\":\"Grand Hotel\",\"reference_id\":\"6484dc8d-ecb3-4ac0-aa04-149dc4210ebd\",\"created_at\":\"2026-01-20T02:34:35.800037Z\"},{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-SEASIDERESORT-003\",\"tenant_id\":\"1f9a50ce-38ad-4a6a-8dcc-8f926a7b03c4\",\"tenant_name\":\"Seaside Resort\",\"reference_id\":\"5e410c71-5ba8-4842-8f2a-5f601b50f3e6\",\"created_at\":\"2026-01-20T02:34:35.800037Z\"},{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-MOUNTAINLODGE-003\",\"tenant_id\":\"16b7d708-60b0-4fd8-acc9-10d1af6d3db6\",\"tenant_name\":\"Mountain Lodge\",\"reference_id\":\"79cdb73d-579c-4642-ae8c-b761af0c3859\",\"created_at\":\"2026-01-20T02:34:35.800037Z\"},{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-GRANDHOTEL-002\",\"tenant_id\":\"c2c42fab-1a02-4b33-91bf-c3c0c4756a41\",\"tenant_name\":\"Grand Hotel\",\"reference_id\":\"bb43f514-17d6-4e5b-b136-13b0297776f3\",\"created_at\":\"2026-01-30T02:34:35.800037Z\"},{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-SEASIDERESORT-002\",\"tenant_id\":\"1f9a50ce-38ad-4a6a-8dcc-8f926a7b03c4\",\"tenant_name\":\"Seaside Resort\",\"reference_id\":\"072e4fab-eeff-4e12-8c4a-436d86764c89\",\"created_at\":\"2026-01-30T02:34:35.800037Z\"},{\"type\":\"overdue_invoice\",\"severity\":\"high\",\"message\":\"Overdue invoice INV-MOUNTAINLODGE-002\",\"tenant_id\":\"16b7d708-60b0-4fd8-acc9-10d1af6d3db6\",\"tenant_name\":\"Mountain Lodge\",\"reference_id\":\"ee92573d-ce85-4619-a030-7cac0e3cd58d\",\"created_at\":\"2026-01-30T02:34:35.800037Z\"},{\"type\":\"offline_kiosk\",\"severity\":\"medium\",\"message\":\"Offline kiosk Valid Kiosk Name\",\"tenant_id\":\"93d3809a-fd1b-4a3e-a764-799dc85ad9fa\",\"tenant_name\":\"Valid Hotel Name\",\"reference_id\":\"b8b6378a-880a-4556-a568-a1cd106f790f\",\"created_at\":null}]}"
+  },
+  "loginCreds": {
+    "email": "admin@example.com",
+    "password": "admin123"
+  },
+  "results": [
+    {
+      "name": "Home",
+      "path": "/",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/dashboard",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/dashboard/summary",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Login",
+      "path": "/login",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/dashboard",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/dashboard/summary",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Dashboard",
+      "path": "/dashboard",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/dashboard",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/dashboard/summary",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Hotels",
+      "path": "/hotels",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotels",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/hotels",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Hotel Detail",
+      "path": "/hotels/hotel-001",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotels/hotel-001",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/audit",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/admin/hotels/hotel-001",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/admin/invoices",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/admin/kiosks",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/admin/audit",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/admin/hotels/hotel-001",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Kiosks",
+      "path": "/kiosks",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/kiosks",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/kiosks",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Kiosk Detail",
+      "path": "/kiosks/ATC-SN-7766",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/kiosks/ATC-SN-7766",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/kiosks/ATC-SN-7766",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/admin/kiosks/ATC-SN-7766",
+          "statuses": [
+            400
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Plans",
+      "path": "/plans",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/plans",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/plans",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Subscriptions",
+      "path": "/subscriptions",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/subscriptions",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/subscriptions",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Invoices",
+      "path": "/invoices",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/invoices",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/invoices",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Helpdesk",
+      "path": "/helpdesk",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/helpdesk",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/helpdesk",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Users",
+      "path": "/users",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/users",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/users",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Audit Logs",
+      "path": "/audit-logs",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/audit-logs",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/audit",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Settings",
+      "path": "/settings",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/settings",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/settings",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Profile",
+      "path": "/profile",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/profile",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/profile",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Reports",
+      "path": "/reports",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/reports",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/admin/reports",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "name": "Hotel Dashboard",
+      "path": "/hotel/dashboard",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/dashboard",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/dashboard/summary",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/dashboard/summary",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Room Management",
+      "path": "/hotel/rooms",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/rooms",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/rooms",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/rooms",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Guest Registry",
+      "path": "/hotel/guests",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/guests",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/guests",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/guests",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Help",
+      "path": "/hotel/help",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/help",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/helpdesk",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/helpdesk",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Incidents",
+      "path": "/hotel/incidents",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/incidents",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/incidents",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/incidents",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Kiosk Settings",
+      "path": "/hotel/kiosk-settings",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/kiosk-settings",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/kiosks",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/settings",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/kiosks",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/settings",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Revenue",
+      "path": "/hotel/revenue",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/revenue",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/revenue/matrix",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/revenue/matrix",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Billing",
+      "path": "/hotel/billing",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/billing",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/billing/summary",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/billing/summary",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Reports",
+      "path": "/hotel/reports",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/reports",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/reports",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/reports",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Staff",
+      "path": "/hotel/staff",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/staff",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/roles",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/users",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/roles",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/users",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Roles",
+      "path": "/hotel/roles",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/roles",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/roles",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/roles",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Property Settings",
+      "path": "/hotel/settings",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/settings",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/settings",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/settings",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Profile",
+      "path": "/hotel/profile",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/profile",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/profile",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/profile",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "name": "Hotel Audit",
+      "path": "/hotel/audit",
+      "navStatus": 200,
+      "navError": null,
+      "finalPath": "/hotel/audit",
+      "redirectedToLogin": false,
+      "api": [
+        {
+          "path": "/api/auth/me",
+          "statuses": [
+            200
+          ],
+          "requestFailures": 0
+        },
+        {
+          "path": "/api/hotel/audit",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "failedApi": [
+        {
+          "path": "/api/hotel/audit",
+          "statuses": [
+            403
+          ],
+          "requestFailures": 0
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    }
+  ]
+}

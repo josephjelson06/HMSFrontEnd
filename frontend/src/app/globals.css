@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  /* LIGHT MODE - Updated for a flatter, modern look */
+  --bg-primary: #fcfcfc;
+  --text-primary: #1e293b;
+
+  /* Material/Glass Effect for Light Mode: Cleaner White */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+
+  /* Shadow: Flat, subtle elevation */
+  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  --glass-blur: blur(16px);
+}
+
+/* DARK MODE - Clean, Flat Glass */
+.dark {
+  --bg-primary: #050505;
+  --text-primary: #ffffff;
+
+  /* Flatter Dark Background */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+
+  /* Crisp, thin border */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* Flat, deep shadow without glows or reflections */
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  --glass-blur: blur(24px);
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+  overflow: hidden;
+}
+
+/* BACKGROUNDS */
+
+.bg-theme-light {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.03) 0px, transparent 50%),
+    radial-gradient(
+      at 100% 100%,
+      rgba(16, 185, 129, 0.03) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.03) 0px, transparent 50%);
+  position: relative;
+}
+
+.bg-theme-dark {
+  background-color: #050505;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(249, 115, 22, 0.05) 0%,
+      transparent 40%
+    ),
+    linear-gradient(to bottom right, #050505, #000000);
+}
+
+/* Sidebar Glass Style */
+.sidebar-glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+.dark .sidebar-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Widget Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.25s ease;
+}
+
+/* TILT REMOVED */
+.glass-card:hover {
+  /* Simplified interaction: no lifting */
+}
+
+/* Light Hover: Cleaner appearance */
+.glass-card:hover:not(.dark *) {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.4);
+}
+
+/* Custom scrollbar utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.4);
+}
+
+/* Custom animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
