@@ -10,12 +10,95 @@ import { adminDashboardApi } from '@/lib/api/admin/dashboard';
 import type { AdminDashboardSummary } from '@/lib/types/dashboard';
 import { toDashboardMetrics } from '@/lib/adapters/admin';
 import { centsToInr } from '@/lib/adapters/formatters';
+import { useTheme } from '@/providers/ThemeProvider';
 
 const IconMap = {
   hotels: Building,
   revenue: IndianRupee,
   fleet: Monitor,
   overdue: TrendingUp
+};
+
+const KPIBadge = ({ value, trend }: { value: string; trend: 'up' | 'down' }) => (
+  <span
+    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+      trend === 'up' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-red-500/10 text-red-500'
+    }`}
+  >
+    {trend === 'up' ? '+' : '-'}
+    {value}
+  </span>
+);
+
+const WarRoomCard = ({
+  title,
+  value,
+  subtext,
+  icon: Icon,
+  state = 'normal',
+  badge,
+  colorVariant
+}: {
+  title: string;
+  value: string;
+  subtext: string;
+  icon: React.ComponentType<{ size?: number }>;
+  state?: 'normal' | 'amber' | 'red';
+  badge?: React.ReactNode;
+  colorVariant?: 'blue' | 'purple' | 'emerald' | 'amber' | 'red' | 'default';
+}) => {
+  const { isDarkMode } = useTheme();
+
+  const lightColors = {
+    blue: 'bg-blue-50/50 border-blue-100',
+    purple: 'bg-purple-50/50 border-purple-100',
+    emerald: 'bg-emerald-50/50 border-emerald-100',
+    amber: 'bg-amber-50/50 border-amber-100',
+    red: 'bg-red-50/50 border-red-100',
+    default: 'bg-white/50 border-white/40'
+  };
+
+  const stateStyles = {
+    normal: isDarkMode ? 'border-white/5' : lightColors[colorVariant ?? 'default'],
+    amber: 'border-amber-500/50 bg-amber-500/5',
+    red: 'border-red-500/50 bg-red-500/5'
+  };
+
+  const iconColors = {
+    blue: 'text-blue-600',
+    purple: 'text-purple-600',
+    emerald: 'text-emerald-600',
+    amber: 'text-amber-600',
+    red: 'text-red-600',
+    default: 'text-gray-400'
+  };
+
+  return (
+    <GlassCard className={`flex flex-col justify-between h-36 relative group border ${stateStyles[state]}`}>
+      <div className="flex justify-between items-start">
+        <div>
+          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">{title}</p>
+          <div className="flex items-baseline gap-2">
+            <h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">{value}</h3>
+            {badge}
+          </div>
+        </div>
+        <div
+          className={`p-2.5 rounded-2xl ${
+            isDarkMode ? 'bg-black/5 dark:bg-white/5 text-gray-400' : `bg-white shadow-sm ${iconColors[colorVariant ?? 'default']}`
+          }`}
+        >
+          <Icon size={20} />
+        </div>
+      </div>
+      <div className="mt-auto">
+        <p className={`text-[10px] font-bold uppercase tracking-wider ${state === 'red' ? 'text-red-500' : 'text-slate-500 dark:text-gray-400'}`}>
+          {subtext}
+        </p>
+      </div>
+      {state === 'red' && <div className="absolute top-3 right-3 w-2 h-2 rounded-full bg-red-500 animate-ping" />}
+    </GlassCard>
+  );
 };
 
 const Dashboard: React.FC = () => {
@@ -54,31 +137,51 @@ const Dashboard: React.FC = () => {
         icon: IconMap.hotels,
         title: base[0].label,
         value: base[0].value,
-        hint: base[0].hint
+        hint: base[0].hint,
+        colorVariant: 'blue' as const,
+        badge: <KPIBadge value={`${summary.new_hotels_last_30_days} new`} trend="up" />
       },
       {
         icon: IconMap.revenue,
         title: base[1].label,
         value: base[1].value,
-        hint: base[1].hint
+        hint: base[1].hint,
+        colorVariant: 'emerald' as const,
+        badge: <KPIBadge value={centsToInr(summary.monthly_revenue_cents)} trend="up" />
       },
       {
         icon: IconMap.fleet,
         title: 'Kiosk Fleet',
         value: `${summary?.active_hotels ?? 0}/${summary?.total_hotels ?? 0}`,
-        hint: 'Active hotels / total hotels'
+        hint: 'Active hotels / total hotels',
+        colorVariant: 'purple' as const,
+        state: summary.open_helpdesk_tickets > 0 ? ('red' as const) : ('normal' as const),
+        badge:
+          summary.open_helpdesk_tickets > 0 ? (
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500 text-white animate-pulse">
+              {summary.open_helpdesk_tickets} Open
+            </span>
+          ) : undefined
       },
       {
         icon: IconMap.overdue,
         title: 'Outstanding Balance',
         value: centsToInr(summary?.outstanding_balance_cents ?? 0),
-        hint: base[3].hint
+        hint: base[3].hint,
+        colorVariant: 'amber' as const,
+        state: summary.outstanding_balance_cents > 0 ? ('amber' as const) : ('normal' as const)
       }
     ];
   }, [summary]);
 
   if (loading) {
-    return <div className="p-8 text-sm text-gray-500">Loading dashboard...</div>;
+    return (
+      <div className="p-8">
+        <GlassCard className="p-8">
+          <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Loading dashboard...</p>
+        </GlassCard>
+      </div>
+    );
   }
 
   if (error) {
@@ -115,18 +218,16 @@ const Dashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {metrics.map((metric, index) => (
-          <GlassCard key={`${metric.title}-${index}`} className="flex flex-col justify-between h-36 border border-white/10">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">{metric.title}</p>
-                <h3 className="text-2xl font-black text-slate-900 dark:text-white tracking-tighter">{metric.value}</h3>
-              </div>
-              <div className="p-2.5 rounded-2xl bg-black/5 dark:bg-white/5 text-gray-500">
-                <metric.icon size={20} />
-              </div>
-            </div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-gray-400">{metric.hint}</p>
-          </GlassCard>
+          <WarRoomCard
+            key={`${metric.title}-${index}`}
+            title={metric.title}
+            value={metric.value}
+            subtext={metric.hint}
+            icon={metric.icon}
+            state={metric.state}
+            badge={metric.badge}
+            colorVariant={metric.colorVariant}
+          />
         ))}
       </div>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { Monitor, Save, Settings2, ShieldCheck, Signal, Zap } from 'lucide-react';
 import GlassCard from '@/components/ui/GlassCard';
 import Pagination from '@/components/ui/Pagination';
 import { hotelKioskConfigApi } from '@/lib/api/hotel/kiosk-config';
@@ -99,136 +100,174 @@ const KioskSettings: React.FC = () => {
   };
 
   return (
-    <div className="p-8 space-y-6 min-h-screen pb-20">
-      <div>
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tighter">Kiosk Settings</h1>
-        <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Hardware and config from `/hotel/kiosks` and `/hotel/settings`</p>
+    <div className="p-8 space-y-8 min-h-screen pb-24 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+        <div>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tighter uppercase">Self-Service Config</h1>
+          <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Configure Guest Kiosk Behavior and UI</p>
+        </div>
+        <button
+          onClick={() => void loadData()}
+          disabled={loading}
+          className="flex items-center gap-2 bg-blue-600 text-white px-10 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-60"
+        >
+          <Save size={18} strokeWidth={3} />
+          Sync to Hardware
+        </button>
       </div>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error ? (
+        <GlassCard className="border-red-500/30">
+          <p className="text-sm text-red-500">{error}</p>
+        </GlassCard>
+      ) : null}
 
-      <GlassCard className="flex flex-col lg:flex-row gap-3 lg:items-center" noPadding>
-        <div className="px-4 py-3 flex-1">
-          <input
-            type="text"
-            value={search}
-            onChange={(event) => {
-              setCurrentPage(1);
-              setSearch(event.target.value);
-            }}
-            placeholder="Search kiosk name, id, or location..."
-            className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 text-sm"
-          />
-        </div>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div className="xl:col-span-8 space-y-8">
+          <GlassCard className="border-l-4 border-l-blue-600" noPadding>
+            <div className="p-8 border-b border-white/10 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600"><Settings2 size={20} /></div>
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] dark:text-white">Workflow Governance</h3>
+            </div>
 
-        <div className="px-4 pb-3 lg:pb-0">
-          <select
-            value={statusFilter}
-            onChange={(event) => {
-              setCurrentPage(1);
-              setStatusFilter(event.target.value);
-            }}
-            className="px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 text-xs uppercase font-bold"
-          >
-            <option value="all">All Status</option>
-            <option value="online">Online</option>
-            <option value="offline">Offline</option>
-            <option value="critical">Critical</option>
-          </select>
-        </div>
-      </GlassCard>
-
-      <GlassCard noPadding className="overflow-hidden border-white/10">
-        <div className="px-6 py-4 border-b border-white/10 bg-black/5">
-          <h2 className="text-sm font-black uppercase tracking-[0.2em] text-gray-500">Assigned Kiosks</h2>
-        </div>
-
-        {loading && <p className="p-6 text-sm text-gray-500">Loading kiosks...</p>}
-        {!loading && kiosks.length === 0 && <p className="p-6 text-sm text-gray-500">No kiosks found.</p>}
-
-        {!loading && kiosks.length > 0 && (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="bg-black/10 dark:bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
-                  <th className="px-6 py-4">Kiosk</th>
-                  <th className="px-6 py-4">Device</th>
-                  <th className="px-6 py-4">Location</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4 text-right">Last Seen</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {kiosks.map((kiosk) => (
-                  <tr key={kiosk.id}>
-                    <td className="px-6 py-4">
-                      <p className="text-sm font-semibold dark:text-white">{kiosk.name}</p>
-                      <p className="text-xs text-gray-500">{kiosk.id}</p>
-                    </td>
-                    <td className="px-6 py-4 text-xs font-mono">{kiosk.device_id ?? '-'}</td>
-                    <td className="px-6 py-4 text-sm">{kiosk.location ?? '-'}</td>
-                    <td className="px-6 py-4 text-xs uppercase">{toUiStatus(kiosk.status)}</td>
-                    <td className="px-6 py-4 text-right text-xs text-gray-500">{toUiDate(kiosk.last_seen_at)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </GlassCard>
-
-      <Pagination
-        currentPage={Math.min(currentPage, totalPages)}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        itemsPerPage={itemsPerPage}
-        onItemsPerPageChange={(value) => {
-          setCurrentPage(1);
-          setItemsPerPage(value);
-        }}
-        totalItems={totalItems}
-      />
-
-      <GlassCard noPadding className="overflow-hidden border-white/10">
-        <div className="px-6 py-4 border-b border-white/10 bg-black/5">
-          <h2 className="text-sm font-black uppercase tracking-[0.2em] text-gray-500">Kiosk Configuration Keys</h2>
-        </div>
-
-        {sortedSettings.length === 0 ? (
-          <p className="p-6 text-sm text-gray-500">No kiosk settings found.</p>
-        ) : (
-          <div className="divide-y divide-white/5">
-            {sortedSettings.map((setting) => (
-              <div key={setting.id} className="p-6 grid grid-cols-1 lg:grid-cols-[1fr_2fr_auto] gap-4 items-start">
-                <div>
-                  <p className="text-xs font-black uppercase tracking-widest text-gray-500">{setting.key}</p>
-                  <p className="text-xs text-gray-500 mt-1">{setting.description ?? 'No description'}</p>
-                </div>
-
-                <textarea
-                  value={settingsDraft[setting.id] ?? ''}
-                  onChange={(event) =>
-                    setSettingsDraft((prev) => ({
-                      ...prev,
-                      [setting.id]: event.target.value
-                    }))
-                  }
-                  rows={2}
-                  className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 text-sm"
+            <div className="p-8 space-y-6">
+              <div className="flex flex-col md:flex-row gap-3">
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(event) => {
+                    setCurrentPage(1);
+                    setSearch(event.target.value);
+                  }}
+                  placeholder="Search kiosk name, id, or location..."
+                  className="flex-1 px-4 py-3 rounded-2xl bg-black/5 dark:bg-white/5 text-sm"
                 />
 
-                <button
-                  onClick={() => void saveSetting(setting.id)}
-                  disabled={savingId === setting.id}
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black uppercase tracking-widest disabled:opacity-50"
+                <select
+                  value={statusFilter}
+                  onChange={(event) => {
+                    setCurrentPage(1);
+                    setStatusFilter(event.target.value);
+                  }}
+                  className="px-4 py-3 rounded-2xl bg-black/5 dark:bg-white/5 text-xs uppercase font-bold"
                 >
-                  {savingId === setting.id ? 'Saving...' : 'Save'}
-                </button>
+                  <option value="all">All Status</option>
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                  <option value="critical">Critical</option>
+                </select>
               </div>
-            ))}
+
+              <div className="space-y-4">
+                {sortedSettings.length === 0 ? (
+                  <p className="text-sm text-gray-500">No kiosk settings found.</p>
+                ) : (
+                  sortedSettings.map((setting) => (
+                    <div key={setting.id} className="p-5 rounded-2xl bg-black/5 dark:bg-white/[0.02] border border-white/5 space-y-3">
+                      <div>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-500">{setting.key}</p>
+                        <p className="text-xs text-gray-500 mt-1">{setting.description ?? 'No description provided.'}</p>
+                      </div>
+
+                      <textarea
+                        value={settingsDraft[setting.id] ?? ''}
+                        onChange={(event) =>
+                          setSettingsDraft((prev) => ({
+                            ...prev,
+                            [setting.id]: event.target.value
+                          }))
+                        }
+                        rows={2}
+                        className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 text-sm"
+                      />
+
+                      <div className="flex justify-end">
+                        <button
+                          onClick={() => void saveSetting(setting.id)}
+                          disabled={savingId === setting.id}
+                          className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black uppercase tracking-widest disabled:opacity-50"
+                        >
+                          {savingId === setting.id ? 'Saving...' : 'Save'}
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </GlassCard>
+        </div>
+
+        <div className="xl:col-span-4 space-y-6">
+          <GlassCard className="sticky top-24">
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500"><Monitor size={20} /></div>
+                <h3 className="text-xs font-black uppercase tracking-[0.2em] dark:text-white">Assigned Hardware</h3>
+              </div>
+              <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">{totalItems} Units</span>
+            </div>
+
+            {loading ? <p className="text-sm text-gray-500">Loading kiosks...</p> : null}
+            {!loading && kiosks.length === 0 ? <p className="text-sm text-gray-500">No kiosks assigned.</p> : null}
+
+            <div className="space-y-4 mb-8">
+              {kiosks.map((kiosk) => (
+                <div key={kiosk.id} className="p-5 rounded-3xl bg-black/5 dark:bg-white/[0.02] border border-white/5 group">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h4 className="text-sm font-black dark:text-white">{kiosk.name}</h4>
+                      <p className="text-[10px] font-mono text-gray-500 font-bold uppercase tracking-widest">{kiosk.device_id ?? kiosk.id}</p>
+                    </div>
+                    <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest border ${String(kiosk.status).toLowerCase() === 'online' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-red-500/10 text-red-500 border-red-500/20'}`}>
+                      <div className={`w-1.5 h-1.5 rounded-full ${String(kiosk.status).toLowerCase() === 'online' ? 'bg-emerald-500 shadow-[0_0_5px_currentColor]' : 'bg-red-500'}`} />
+                      {toUiStatus(kiosk.status)}
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center pt-4 border-t border-white/5">
+                    <div className="text-[9px] font-bold text-gray-500 uppercase">{kiosk.location ?? 'No location'}</div>
+                    <div className="flex items-center gap-1 text-[9px] font-bold dark:text-gray-400 uppercase">
+                      <Signal size={10} className="text-emerald-500" />
+                      {toUiDate(kiosk.last_seen_at)}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Pagination
+              currentPage={Math.min(currentPage, totalPages)}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              itemsPerPage={itemsPerPage}
+              onItemsPerPageChange={(value) => {
+                setCurrentPage(1);
+                setItemsPerPage(value);
+              }}
+              totalItems={totalItems}
+            />
+
+            <div className="p-5 rounded-3xl bg-orange-500/10 border border-orange-500/20 flex gap-4 mt-6">
+              <ShieldCheck size={24} className="text-orange-600 shrink-0" />
+              <p className="text-[10px] font-medium text-orange-800 dark:text-orange-500 leading-relaxed">
+                Hardware inventory is managed by platform support. Contact support to add or decommission kiosks.
+              </p>
+            </div>
+          </GlassCard>
+
+          <div className="p-8 rounded-[2.5rem] bg-blue-600 text-white shadow-2xl flex items-center gap-6">
+            <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+              <Zap size={28} fill="currentColor" />
+            </div>
+            <div>
+              <h4 className="text-sm font-black leading-tight mb-1 uppercase italic tracking-tighter">Pro-Tip</h4>
+              <p className="text-[11px] font-medium opacity-90 leading-relaxed">
+                Properties enabling self check-out usually improve room turnaround time.
+              </p>
+            </div>
           </div>
-        )}
-      </GlassCard>
+        </div>
+      </div>
     </div>
   );
 };
