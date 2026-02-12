@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, ArrowRight, Calendar, Plus, Search, Users } from 'lucide-react';
 import GlassCard from '@/components/ui/GlassCard';
 import Pagination from '@/components/ui/Pagination';
 import GuestDetailPanel from './GuestDetailPanel';
@@ -96,6 +97,40 @@ function mapGuest(item: ApiGuest & Record<string, unknown>): Guest {
   };
 }
 
+function KycBadge({ status }: { status: KYCStatus }) {
+  const styles: Record<KYCStatus, string> = {
+    Verified: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border-emerald-500/20',
+    Pending: 'bg-red-500/10 text-red-600 dark:text-red-500 border-red-500/20',
+    'Manual Review': 'bg-amber-500/10 text-amber-700 dark:text-amber-500 border-amber-500/20',
+    Failed: 'bg-slate-900 text-white border-transparent'
+  };
+  const dot: Record<KYCStatus, string> = {
+    Verified: 'bg-emerald-500',
+    Pending: 'bg-red-500',
+    'Manual Review': 'bg-amber-500',
+    Failed: 'bg-white'
+  };
+
+  return (
+    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${styles[status]}`}>
+      <span className={`w-2 h-2 rounded-full ${dot[status]}`} />
+      {status}
+    </div>
+  );
+}
+
+function StatusBadge({ status }: { status: GuestStatus }) {
+  const styles: Record<GuestStatus, string> = {
+    Reserved: 'bg-amber-500 text-white',
+    'Checked-In': 'bg-emerald-600 text-white',
+    'Checked-Out': 'bg-slate-400 text-white',
+    Cancelled: 'bg-red-600 text-white',
+    'No-Show': 'bg-slate-900 text-white'
+  };
+
+  return <span className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider shadow-sm ${styles[status]}`}>{status}</span>;
+}
+
 const GuestRegistry: React.FC = () => {
   const [rows, setRows] = useState<Guest[]>([]);
   const [loading, setLoading] = useState(true);
@@ -186,17 +221,29 @@ const GuestRegistry: React.FC = () => {
 
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
-  const visibleRows = useMemo(() => rows, [rows]);
+  const summary = useMemo(() => {
+    const checkedIn = rows.filter((row) => row.status === 'Checked-In').length;
+    const reserved = rows.filter((row) => row.status === 'Reserved').length;
+    const escalations = rows.filter((row) => row.status === 'Checked-In' && row.kycStatus === 'Pending').length;
+    return { checkedIn, reserved, escalations };
+  }, [rows]);
 
   return (
-    <div className="p-8 space-y-6 min-h-screen pb-20">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tighter">Guest Registry</h1>
-        <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">API-backed guest list from `/hotel/guests`</p>
+    <div className="p-4 md:p-8 space-y-6 min-h-screen pb-20 animate-in fade-in duration-500">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tighter uppercase">Guest Registry</h1>
+        <p className="text-sm font-medium text-gray-500 tracking-wide">Active Guest List</p>
       </div>
 
-      <GlassCard className="flex flex-col lg:flex-row gap-3 lg:items-center" noPadding>
-        <div className="px-4 py-3 flex-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <MetricCard label="Checked-In" value={String(summary.checkedIn).padStart(2, '0')} color="text-emerald-500" />
+        <MetricCard label="Reserved" value={String(summary.reserved).padStart(2, '0')} color="text-blue-500" />
+        <MetricCard label="Escalations" value={String(summary.escalations).padStart(2, '0')} color="text-red-500" />
+      </div>
+
+      <div className="flex flex-col lg:flex-row items-center gap-4">
+        <div className="relative flex-1 w-full group">
+          <Search className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 group-focus-within:text-blue-600 transition-colors" />
           <input
             type="text"
             value={search}
@@ -204,72 +251,105 @@ const GuestRegistry: React.FC = () => {
               setCurrentPage(1);
               setSearch(event.target.value);
             }}
-            className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 text-sm"
-            placeholder="Search by name, phone, room, booking..."
+            className="block w-full pl-16 pr-6 py-4 border border-slate-200 dark:border-white/10 rounded-2xl bg-white/40 dark:bg-black/40 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 sm:text-sm shadow-sm backdrop-blur-md font-medium"
+            placeholder="Search phone, name, room or ref ID..."
           />
         </div>
 
-        <div className="px-4 pb-3 lg:pb-0 flex gap-2 flex-wrap">
-          {STATUS_FILTERS.map((status) => (
-            <button
-              key={status}
-              onClick={() => {
-                setCurrentPage(1);
-                setActiveFilter(status);
-              }}
-              className={`px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border ${
-                activeFilter === status
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-black/5 dark:bg-white/5 border-transparent text-gray-500'
-              }`}
-            >
-              {status}
+        <div className="flex items-center gap-4 w-full lg:w-auto">
+          <div className="flex p-1.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 overflow-x-auto no-scrollbar">
+            {STATUS_FILTERS.map((status) => (
+              <button
+                key={status}
+                onClick={() => {
+                  setCurrentPage(1);
+                  setActiveFilter(status);
+                }}
+                className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeFilter === status ? 'bg-white dark:bg-white/10 text-blue-600 dark:text-white shadow-sm border border-slate-200 dark:border-white/10' : 'text-slate-500 hover:text-slate-900 dark:hover:text-gray-300'}`}
+              >
+                {status}
+              </button>
+            ))}
+            <button className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10">
+              <AlertTriangle size={14} />
+              Escalations
             </button>
-          ))}
-        </div>
+          </div>
 
-        <div className="px-4 pb-3 lg:pb-0">
           <button
             onClick={() => setIsWizardOpen(true)}
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black uppercase tracking-widest"
+            className="flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-blue-900/20 hover:scale-[1.02] active:scale-95 transition-all whitespace-nowrap"
           >
+            <Plus size={18} strokeWidth={3} />
             New Booking
           </button>
         </div>
-      </GlassCard>
+      </div>
 
-      <GlassCard noPadding className="overflow-hidden border-white/10">
+      <GlassCard noPadding className="overflow-hidden border-slate-200 dark:border-white/10 shadow-xl">
         {loading && <p className="p-6 text-sm text-gray-500">Loading guests...</p>}
         {error && <p className="p-6 text-sm text-red-500">{error}</p>}
-        {!loading && !error && visibleRows.length === 0 && <p className="p-6 text-sm text-gray-500">No guests found.</p>}
+        {!loading && !error && rows.length === 0 && <p className="p-6 text-sm text-gray-500">No guests found.</p>}
 
-        {!loading && !error && visibleRows.length > 0 && (
+        {!loading && !error && rows.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-black/10 dark:bg-white/5 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
-                  <th className="px-6 py-4">Booking</th>
-                  <th className="px-6 py-4">Guest</th>
-                  <th className="px-6 py-4">Room</th>
-                  <th className="px-6 py-4">Stay</th>
-                  <th className="px-6 py-4">KYC</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4 text-right">Balance</th>
+                <tr className="bg-slate-50 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-white/10">
+                  <th className="px-8 py-5">Booking Ref</th>
+                  <th className="px-8 py-5">Guest Name</th>
+                  <th className="px-8 py-5">Phone</th>
+                  <th className="px-8 py-5 text-center">Room</th>
+                  <th className="px-8 py-5">Stay Dates</th>
+                  <th className="px-8 py-5">KYC Status</th>
+                  <th className="px-8 py-5 text-right">Balance</th>
+                  <th className="px-8 py-5">Status</th>
+                  <th className="px-8 py-5 text-right pr-10">Channel</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
-                {visibleRows.map((guest) => (
-                  <tr key={guest.id} className="cursor-pointer hover:bg-white/5" onClick={() => setSelectedGuest(guest)}>
-                    <td className="px-6 py-4 text-sm font-mono text-blue-600">{guest.refId}</td>
-                    <td className="px-6 py-4">
-                      <p className="text-sm font-semibold dark:text-white">{guest.name}</p>
-                      <p className="text-xs text-gray-500">{guest.mobile}</p>
+              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                {rows.map((guest) => (
+                  <tr
+                    key={guest.id}
+                    onClick={() => setSelectedGuest(guest)}
+                    className="hover:bg-blue-50/30 dark:hover:bg-white/5 transition-all group cursor-pointer border-l-4 border-transparent hover:border-blue-600"
+                  >
+                    <td className="px-8 py-6 align-middle">
+                      <span className="text-sm font-bold text-orange-800 dark:text-orange-400 group-hover:underline font-mono">{guest.refId}</span>
                     </td>
-                    <td className="px-6 py-4 text-sm">#{guest.room}</td>
-                    <td className="px-6 py-4 text-xs text-gray-500">{guest.checkIn} - {guest.checkOut}</td>
-                    <td className="px-6 py-4 text-xs uppercase">{guest.kycStatus}</td>
-                    <td className="px-6 py-4 text-xs uppercase">{guest.status}</td>
-                    <td className="px-6 py-4 text-right text-sm font-bold">INR {guest.balance.toLocaleString('en-IN')}</td>
+                    <td className="px-8 py-6 align-middle">
+                      <div className="flex items-center gap-4">
+                        <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-xs font-black text-slate-600 dark:text-white shadow-inner">
+                          {guest.name.split(' ').map((name) => name[0]).join('').slice(0, 2).toUpperCase()}
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-sm font-black text-slate-900 dark:text-white leading-none mb-1.5">{guest.name}</span>
+                          {guest.isReturning ? (
+                            <span className="text-[9px] font-bold text-blue-600 bg-blue-50 dark:bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-500/20 uppercase w-fit">Repeat Guest</span>
+                          ) : null}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-8 py-6 align-middle text-sm font-medium text-slate-500 dark:text-slate-400">{guest.mobile}</td>
+                    <td className="px-8 py-6 align-middle text-center"><span className="text-sm font-black text-slate-900 dark:text-slate-200">#{guest.room}</span></td>
+                    <td className="px-8 py-6 align-middle">
+                      <div className="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-gray-400 whitespace-nowrap">
+                        <Calendar size={12} className="text-slate-400" />
+                        {guest.checkIn}
+                        <ArrowRight size={10} className="text-slate-400" />
+                        {guest.checkOut}
+                      </div>
+                    </td>
+                    <td className="px-8 py-6 align-middle"><KycBadge status={guest.kycStatus} /></td>
+                    <td className="px-8 py-6 align-middle text-right">
+                      <span className={`text-sm font-black ${guest.balance > 0 ? 'text-red-600' : guest.balance < 0 ? 'text-blue-600' : 'text-emerald-600'}`}>
+                        {guest.balance > 0 ? `INR ${guest.balance.toLocaleString('en-IN')}` : guest.balance < 0 ? `-INR ${Math.abs(guest.balance).toLocaleString('en-IN')}` : 'INR 0.00'}
+                      </span>
+                    </td>
+                    <td className="px-8 py-6 align-middle"><StatusBadge status={guest.status} /></td>
+                    <td className="px-8 py-6 align-middle text-right pr-10">
+                      <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-white/5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/5">{guest.source}</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -290,6 +370,14 @@ const GuestRegistry: React.FC = () => {
         totalItems={totalItems}
       />
 
+      {!loading && !error && rows.length === 0 && (
+        <div className="py-24 flex flex-col items-center justify-center text-center opacity-60">
+          <Users size={64} className="text-slate-300 mb-6" />
+          <h3 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">No Registry Matches</h3>
+          <p className="text-sm font-medium text-slate-500 mt-2">Adjust your filters or try a different search term.</p>
+        </div>
+      )}
+
       <GuestDetailPanel
         isOpen={Boolean(selectedGuest)}
         guest={selectedGuest}
@@ -304,5 +392,12 @@ const GuestRegistry: React.FC = () => {
     </div>
   );
 };
+
+const MetricCard = ({ label, value, color }: { label: string; value: string; color: string }) => (
+  <GlassCard className="flex flex-col justify-between h-28 border-white/5 bg-black/5 dark:bg-white/[0.01]">
+    <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">{label}</p>
+    <p className={`text-3xl font-black tracking-tighter ${color}`}>{value}</p>
+  </GlassCard>
+);
 
 export default GuestRegistry;
